@@ -24,7 +24,8 @@ const QUOTED_PATH = new RegExp(
 // redacted known prefix followed by a separator. URLs, `3/10`, `and/or` and one-segment `/compact`
 // do not start one. The first segment cannot hold a space, or `/mcp /compact` would read as a path.
 const PATH_START = [
-  String.raw`\[redacted\](?=://|[\\/])(?:://)?`,
+  // A separator after a redacted quoted path continues it, since that quote may open the next one.
+  String.raw`\[redacted\]["'\x60]?(?=://|[\\/])(?:://)?`,
   String.raw`(?<![\w.:/~-])/[^\s/\\"'\x60<>(){},;:|]+/(?=\S)`,
   String.raw`(?<![\w~-])~[\\/]`,
   String.raw`\bfile://`,

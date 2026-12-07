@@ -58,6 +58,12 @@ describe("scrubFeedback", () => {
       `Read "[redacted]", '[redacted]' and \`[redacted]\` for '/compact'`,
     ],
     [
+      "quoted paths after an unclosed one",
+      `Note "~/a and "/My Projects/secret.txt" end\nopen "/home/alice"/Documents/"private folder"/secret.txt`,
+      [],
+      `Note "[redacted]\nopen "[redacted]`,
+    ],
+    [
       "only the lines that hold a path",
       "Saw /home/a/b today\nand/or https://github.com/org/repo stays\nthen ~/x/y. Done",
       [],
